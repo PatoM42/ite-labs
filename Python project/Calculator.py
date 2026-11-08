@@ -31,7 +31,7 @@ def get_thread_type():
 
 def get_nut_height_factor():
 
-    nut_height_factor = input("Enter the nut height factor(It can be from 1.5 to 2.5): ");
+    nut_height_factor = float(input("Enter the nut height factor(It can be from 1.5 to 2.5): "));
 
     if nut_height_factor < 1.5 or nut_height_factor > 2.5:
 
@@ -61,13 +61,13 @@ def get_height_factor(thread_type):
 
     if thread_type == "Tr":
     
-        Height_Factor = 0.5; ## Height factor for trapezoidal thread
+        height_factor = 0.5; ## Height factor for trapezoidal thread
 
     elif thread_type == "S":
     
-        Height_Factor = 0.75; ## Height factor for buttress thread
+        height_factor = 0.75; ## Height factor for buttress thread
 
-    return Height_Factor;
+    return height_factor;
 
 def mean_thread_pressure(): 
 ## z - number of threads along height h
@@ -80,5 +80,9 @@ def mean_thread_pressure():
 
 
 
+def get_mean_diameter2():
 
+    d_2 = math.sqrt(Q/(math.pi*height_factor*nut_height_factor*p_D));
+
+    return d_2;
 

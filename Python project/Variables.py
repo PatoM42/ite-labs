@@ -1,3 +1,9 @@
+"""Fixed values of the assignment: personal values, load, length, constants and tables.
+
+DB (day of birth) and M (month) give A, the load Q [N] and the length L [mm].
+The thread type and multiplicity also come from DB and M.
+"""
+
 import math
 
 
@@ -41,6 +47,7 @@ HYPOTHESES = {
 
 ## Thread type and multiplicity
 def get_thread_type():
+    """Return the thread type: "Tr" (trapezoidal) if DB is even, "S" (buttress) if DB is odd."""
 
     if DB % 2 == 0:
         return "Tr";
@@ -50,6 +57,7 @@ def get_thread_type():
 
 
 def get_thread_multiplicity():
+    """Return the number of thread starts i: 1 if M is even, 2 if M is odd."""
 
     if M % 2 == 0:
         return 1;

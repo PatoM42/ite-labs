@@ -68,3 +68,7 @@ The testing approach and the sample inputs and outputs are in [tests.md](tests.m
 * Some table rows were corrected from the formulas and still have to be confirmed with the ČSN standard.
 * The day and month of birth are fixed in `Variables.py`, not asked.
 * With the demo inputs the final nut height ratio is h/d_2 = 1.48, slightly below 1.5.
+
+## License
+
+MIT License, see [LICENSE](../LICENSE).

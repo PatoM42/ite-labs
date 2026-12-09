@@ -50,6 +50,10 @@ p = 7.53 MPa,  k = 6.36,  z_d = 10.0,  h = 160.0 mm
 | `Report.py` | Printing of the results |
 | `tests/test_main.py` | Automated tests |
 
+## Diagrams
+
+The program logic and the UML diagrams (activity, module and sequence diagram) are in [diagrams.md](diagrams.md).
+
 ## Tests
 
 ```

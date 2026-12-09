@@ -1,3 +1,11 @@
+"""Motion screw calculator (MEMI Task 1). Start the program with: py Main.py
+
+Asks the inputs, calculates the preliminary diameter, then checks the standard threads from
+the smallest suitable one upwards until one passes the pressure and strength check.
+"""
+
+
+
 ## Modules
 import Variables
 import Inputs
@@ -9,6 +17,10 @@ import ThreadStandards
 
 ## Inputs
 def ask_inputs():
+    """Ask all the inputs and return them in a dictionary.
+
+    Keys: p_D, nut_height_factor, f, material, sigma_Kd, hypothesis, alpha and z_d (None until asked).
+    """
 
     inputs = {};
 
@@ -25,6 +37,7 @@ def ask_inputs():
 
 ## Design values
 def get_design_values(inputs):
+    """Return a dictionary with Q, thread type, beta, i, height factor and the preliminary d_2' [mm]."""
 
     design = {};
 
@@ -42,6 +55,7 @@ def get_design_values(inputs):
 
 ## Designed number of threads
 def get_designed_number_of_threads(name, z, inputs):
+    """Return z if z <= 8, otherwise the designed z_d (asked only once and kept in inputs)."""
 
     if z <= 8:
         return z;
@@ -55,6 +69,10 @@ def get_designed_number_of_threads(name, z, inputs):
 
 ## Thread calculation
 def calculate_thread(thread, design, inputs):
+    """Calculate and check one thread and return all its values in a dictionary.
+
+    If the pressure check fails, the angles and strength are skipped and strength_ok stays False.
+    """
 
     Q = design["Q"];
     P = thread["P"];
@@ -100,6 +118,7 @@ def calculate_thread(thread, design, inputs):
 
 ## Main program
 def main():
+    """Run the whole program: inputs, preliminary design, thread selection and the checking loop."""
 
     Report.print_title();
 

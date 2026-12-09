@@ -1,3 +1,11 @@
+"""Tables of the standard threads and the search in them.
+
+Each row is one thread: d, P, d_2, d_3, D_1, H_1 [mm] and S_3 [mm^2].
+The rows are ordered from the smallest to the biggest d_2.
+"""
+
+
+
 ## Trapezoidal thread (Tr)
 TRAPEZOIDAL = [
     {"d": 16,  "P": 4,  "d_2": 14,   "d_3": 11.5, "D_1": 12, "H_1": 2,   "S_3": 104},
@@ -87,6 +95,7 @@ BUTTRESS = [
 
 ## Thread search
 def get_table(thread_type):
+    """Return the table of the thread type ("Tr" or "S")."""
 
     if thread_type == "Tr":
         return TRAPEZOIDAL;
@@ -96,6 +105,7 @@ def get_table(thread_type):
 
 
 def select_thread(thread_type, d_2_min):
+    """Return the first thread with d_2 >= d_2_min [mm], or None if the table has no such thread."""
 
     for thread in get_table(thread_type):
 
@@ -106,6 +116,7 @@ def select_thread(thread_type, d_2_min):
 
 
 def select_next_thread(thread_type, current_thread):
+    """Return the next bigger thread after current_thread, or None at the end of the table."""
 
     table = get_table(thread_type);
     position = table.index(current_thread);
@@ -118,5 +129,6 @@ def select_next_thread(thread_type, current_thread):
 
 ## Thread name
 def get_thread_name(thread_type, thread, i):
+    """Return the name of the thread, for example "S 100 x 24 (P12)" (the lead is i * P)."""
 
     return thread_type + " " + str(thread["d"]) + " x " + str(i * thread["P"]) + " (P" + str(thread["P"]) + ")";
